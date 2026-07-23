@@ -69,6 +69,18 @@ links:
     expect(config.documents[1].links['link2'].url).toBe('https://second.com');
   });
 
+  it('allows empty string for root redirect', () => {
+    writeTestConfig(`
+domain: short.io
+links:
+  "":
+    url: https://example.com
+`);
+    const config = parseConfig(TEST_FILE);
+    expect(config.documents[0].links['']).toBeDefined();
+    expect(config.documents[0].links[''].url).toBe('https://example.com');
+  });
+
   it('throws ConfigError for missing file', () => {
     expect(() => parseConfig('/nonexistent/path.yaml')).toThrow(ConfigError);
     expect(() => parseConfig('/nonexistent/path.yaml')).toThrow('Config file not found');

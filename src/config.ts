@@ -59,8 +59,8 @@ function validateDocument(doc: unknown, docIndex: number, seen: Set<string>): Ya
   const validatedLinks: Record<string, YamlLinkValue> = {};
 
   for (const [slug, link] of Object.entries(linksMap)) {
-    if (!slug || slug.trim() === '') {
-      throw new ConfigError(`Document ${docIndex}: link slug (key) must be a non-empty string`);
+    if (slug !== '' && slug.trim() === '') {
+      throw new ConfigError(`Document ${docIndex}: link slug (key) must be a valid string, use "" for root redirect`);
     }
 
     const key = `${domain}/${slug}`;
